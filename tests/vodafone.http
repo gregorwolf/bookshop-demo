@@ -1,0 +1,28 @@
+###
+GET https://api.vodafone.de/meinvodafone/v2/tmf-api/openid/v4/userinfo
+Authorization: Bearer {{$dotenv vodafone_token}}
+Origin: https://www.vodafone.de
+Accept: application/json
+x-api-key: {{$dotenv vodafone_api_key}}
+### /meinvodafone/v2/customer/urn:vf-de:cable:can:110614480/invoice
+GET https://api.vodafone.de/meinvodafone/v2/customer/urn:vf-de-dxl-tmf:kd:cable:can:932932617/invoice
+Authorization: Bearer {{$dotenv vodafone_token}}
+Origin: https://www.vodafone.de
+Accept: application/json
+x-api-key: {{$dotenv vodafone_api_key}}
+###
+# @name getDocuments
+GET https://api.vodafone.de/meinvodafone/v2/tmf-api/document/v4/document
+  ?relatedParty.id=urn:vf-de:cable:can:932932617
+Authorization: Bearer {{$dotenv vodafone_token}}
+Origin: https://www.vodafone.de
+Accept: application/json
+x-api-key: {{$dotenv vodafone_api_key}}
+###
+@invoiceHref={{getDocuments.response.body.$[0].href}}
+### @name getInvoice
+GET https://api.vodafone.de/meinvodafone/v2/customer/%s/invoiceDocument/%s"
+Authorization: Bearer {{$dotenv vodafone_token}}
+Origin: https://www.vodafone.de
+Accept: application/json
+x-api-key: {{$dotenv vodafone_api_key}}
