@@ -1,0 +1,28 @@
+#
+# https://github.com/gregorwolf/ZAPI_USER_NAME
+#
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/zsb_workforceperson_2_v4/srvd_a2x/sap/zsd_workforceperson_1/0001/$metadata
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/zsb_workforceperson_2_v4/srvd_a2x/sap/zsd_workforceperson_1/0001/
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+### Query WorkforcePerson with top and count parameters
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/zsb_workforceperson_2_v4/srvd_a2x/sap/zsd_workforceperson_1/0001/WorkforcePerson
+  ?$count=true
+  &$top=10
+  &$expand=_WorkAssignment
+  #&$filter=IsContingentWorker eq true and Country2DigitISOCode eq 'DE'
+  #&$filter=WorkforcePersonExternalID eq '70477'
+  #&$filter=BusinessPartner eq '9980003120'
+  &$orderby=IsBusinessPurposeCompleted asc
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+
+### Query WorkAssignment with top and count parameters
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/zsb_workforceperson_2_v4/srvd_a2x/sap/zsd_workforceperson_1/0001/WorkAssignment
+  ?$count=true
+  &$top=10
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
