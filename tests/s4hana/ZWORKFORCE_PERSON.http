@@ -19,10 +19,28 @@ GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/zsb_workforceperson_2_v4/srvd_a2x/
   &$orderby=IsBusinessPurposeCompleted asc
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
-
 ### Query WorkAssignment with top and count parameters
 GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/zsb_workforceperson_2_v4/srvd_a2x/sap/zsd_workforceperson_1/0001/WorkAssignment
   ?$count=true
   &$top=10
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/ZSB_WORKFORCEPERSON_2_V2/$metadata
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/ZSB_WORKFORCEPERSON_2_V2/WorkforcePerson
+  ?$inlinecount=allpages
+  &$top=10
+  &$filter=WorkforcePersonExternalID eq '70477'
+  &$expand=to_WorkAssignment
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/ZSB_WORKFORCEPERSON_2_V2/WorkforcePerson
+  ?$inlinecount=allpages
+  &$top=100
+  &$skip=100
+  &$expand=to_WorkAssignment
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
