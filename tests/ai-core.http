@@ -23,8 +23,8 @@ Authorization: Bearer {{ai_core_access_token}}
 GET {{$dotenv ai_core_url}}/v2/admin/resourceGroups
 Authorization: Bearer {{ai_core_access_token}}
 ###
-#@ai_core_resourceGroupId={{$dotenv ai_core_resourceGroupId}}
-@ai_core_resourceGroupId={{getAIcoreResourceGroups.response.body.resources[0].resourceGroupId}}
+@ai_core_resourceGroupId={{$dotenv ai_core_resourceGroupId}}
+#@ai_core_resourceGroupId={{getAIcoreResourceGroups.response.body.resources[0].resourceGroupId}}
 ### Create resourceGroups
 POST {{$dotenv ai_core_url}}/v2/admin/resourceGroups
 Authorization: Bearer {{ai_core_access_token}}
