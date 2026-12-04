@@ -30,7 +30,7 @@ Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product
   ?$top=10
 #  &$skip=9
-  &$filter=Product eq '{{$dotenv Product}}'
+#  &$filter=Product eq '{{$dotenv Product}}'
 #  &$filter=ProductType eq 'MAT'
 #  &$filter=ProductType eq 'FERT'
 #  &$filter=ProductType eq 'KMAT'

@@ -12,7 +12,7 @@ GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_EQUIPMENT/Equipment
   ?$inlinecount=allpages
   &$top=40
   &$orderby=LastChangeDateTime desc
-  &$filter=LastChangeDateTime gt datetimeoffset'2026-10-14T16:00:00Z'
+  #&$filter=LastChangeDateTime gt datetimeoffset'2026-10-14T16:00:00Z'
   #&$filter=Equipment eq '{{$dotenv Equipment}}'
   #&$filter=MaintenancePlant ne ''
   #&$select=Equipment,BusinessPartnerName1,BusinessPartnerName2,StreetName,PostalCode,CityName,Country,LastChangeDateTime
