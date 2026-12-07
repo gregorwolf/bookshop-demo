@@ -1,0 +1,26 @@
+### Cloud: https://api.sap.com/api/SALESPRICE_0001/overview
+### SAP_COM_0702
+### OnPrem: 
+### S/4HANA Cloud
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesprice/srvd_a2x/sap/salesprice/0002/
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesprice/srvd_a2x/sap/salesprice/0002/$metadata
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### Get CSRF Token
+# @name getCSRF
+HEAD {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesprice/srvd_a2x/sap/salesprice/0002/
+X-CSRF-Token: Fetch
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### Read Token to Variable
+@CSRF={{getCSRF.response.headers.x-csrf-token}}
+###
+POST {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesprice/srvd_a2x/sap/salesprice/0002/SalesPrice/com.sap.gateway.srvd_a2x.api_salesprice_2.v0001.RetrieveSalesPrice
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+X-CSRF-Token: {{CSRF}}
+Content-Type: application/json
+Accept: application/json
+
+< ./default-env-SalesPrice-AU.json
+#< ./default-env-SalesPrice-AU-min.json
