@@ -1,4 +1,5 @@
 ### Cloud: https://api.sap.com/api/SALESPRICE_0001/overview
+### SAP_COM_0702
 ### OnPrem: 
 ### S/4HANA Cloud
 GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesprice/srvd_a2x/sap/salesprice/0001/
