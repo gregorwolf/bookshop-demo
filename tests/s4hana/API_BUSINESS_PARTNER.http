@@ -47,11 +47,13 @@ GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPart
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
 ###
+@expandForBP=to_BusinessPartnerAddress,to_BusinessPartnerAddress/to_AddressUsage,to_BusinessPartnerAddress/to_EmailAddress,to_BusinessPartnerAddress/to_PhoneNumber,to_BusinessPartnerAddress/to_URLAddress,to_BusinessPartnerAddress/to_FaxNumber,to_BusinessPartnerAddress/to_MobilePhoneNumber,to_Customer,to_Customer/to_CustomerSalesArea,to_AddressIndependentEmail,to_AddressIndependentFax,to_AddressIndependentMobile,to_AddressIndependentPhone,to_AddressIndependentWebsite,to_BPRelationship,to_BuPaIdentification,to_BuPaIndustry,to_BPCreditWorthiness,to_BPDataController,to_BPEmployment,to_BPFinServicesReporting,to_BPFiscalYearInformation,to_BusinessPartnerBank,to_BusinessPartnerContact,to_BusinessPartnerContact/to_ContactAddress,to_BusinessPartnerContact/to_ContactRelationship,to_BusinessPartnerRole,to_BusinessPartnerTax,to_BusPartAddrDepdntTaxNmbr,to_Customer/to_CustAddrDepdntExtIdentifier,to_Customer/to_CustomerCompany,to_Customer/to_CustomerSalesArea/to_PartnerFunction,to_Customer/to_CustomerSalesArea/to_SalesAreaTax,to_Customer/to_CustomerSalesArea/to_SalesAreaText,to_Customer/to_CustomerSalesArea/to_SlsAreaAddrDepdntInfo,to_Customer/to_CustomerTaxGrouping,to_Customer/to_CustomerText,to_Customer/to_CustomerUnloadingPoint,to_Customer/to_CustUnldgPtAddrDepdntInfo,to_PaymentCard
+###
 GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner
   ?$top=10
   &$skip=0
   &$inlinecount=allpages
-  &$expand=to_BusinessPartnerAddress,to_BusinessPartnerAddress/to_AddressUsage,to_BusinessPartnerAddress/to_EmailAddress,to_BusinessPartnerAddress/to_PhoneNumber,to_BusinessPartnerAddress/to_URLAddress,to_BusinessPartnerAddress/to_FaxNumber,to_BusinessPartnerAddress/to_MobilePhoneNumber,to_Customer,to_Customer/to_CustomerSalesArea,to_AddressIndependentEmail,to_AddressIndependentFax,to_AddressIndependentMobile,to_AddressIndependentPhone,to_AddressIndependentWebsite,to_BPRelationship,to_BuPaIdentification,to_BuPaIndustry,to_BPCreditWorthiness,to_BPDataController,to_BPEmployment,to_BPFinServicesReporting,to_BPFiscalYearInformation,to_BusinessPartnerBank,to_BusinessPartnerContact,to_BusinessPartnerContact/to_ContactAddress,to_BusinessPartnerContact/to_ContactRelationship,to_BusinessPartnerRole,to_BusinessPartnerTax,to_BusPartAddrDepdntTaxNmbr,to_Customer/to_CustAddrDepdntExtIdentifier,to_Customer/to_CustomerCompany,to_Customer/to_CustomerSalesArea/to_PartnerFunction,to_Customer/to_CustomerSalesArea/to_SalesAreaTax,to_Customer/to_CustomerSalesArea/to_SalesAreaText,to_Customer/to_CustomerSalesArea/to_SlsAreaAddrDepdntInfo,to_Customer/to_CustomerTaxGrouping,to_Customer/to_CustomerText,to_Customer/to_CustomerUnloadingPoint,to_Customer/to_CustUnldgPtAddrDepdntInfo,to_PaymentCard
+  &$expand={{expandForBP}}
   &$filter=BusinessPartner eq '{{$dotenv BusinessPartner}}'
   #&$filter=BusinessPartnerCategory eq '1' and BusinessPartnerGrouping eq 'BPEE' and IsMarkedForArchiving eq false
   #&$filter=Customer ne '' and OrganizationBPName1 eq '{{$dotenv DuplicateCheck_OrganizationBPName1}}'
@@ -60,6 +62,12 @@ GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPart
   &$orderby=Customer
   #,to_BusinessPartnerAddress/StreetName
   #
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+### Read Single Business Partner
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner('{{$dotenv BusinessPartner}}')
+  ?$expand={{expandForBP}}
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
 ###
@@ -75,17 +83,28 @@ Accept: application/json
 # @name getCustomerSalesArea
 GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_CustomerSalesArea
   ?$inlinecount=allpages
-  &$top=1000
+  &$top=10
   &$skip=0
   #&$filter=startswith(SupplyingPlant,'P')
   #&$filter=SupplyingPlant eq '2210'
   #&$filter=(SalesOrganization eq '1010' or SalesOrganization eq '3910') and SalesOffice eq ''
+  #&$filter=Customer eq '{{$dotenv BusinessPartner}}' and SalesOrganization eq '2240'
   &$filter=SalesOffice eq '{{$dotenv SalesOffice}}'
   # and DistributionChannel eq '10'
   &$orderby=Customer
   #&$select=Customer
-  #&$expand=to_PartnerFunction,to_SalesAreaTax,to_SalesAreaText,to_SlsAreaAddrDepdntInfo
+  &$expand=to_PartnerFunction,to_SalesAreaTax,to_SalesAreaText,to_SlsAreaAddrDepdntInfo
   #&$format=xlsx
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+### A_CustomerCompany
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_CustomerCompany
+  ?$inlinecount=allpages
+  &$top=10
+  &$skip=0
+  &$filter=Customer eq '{{$dotenv BusinessPartner}}' and CompanyCode eq '{{$dotenv CompanyCode}}'
+  #&$filter=CompanyCode eq '{{$dotenv CompanyCode}}'
+  &$expand=to_CompanyText,to_CustomerDunning,to_WithHoldingTax
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
 ###
@@ -177,7 +196,8 @@ Accept: application/json
 # @name getBusinessPartnerRole
 GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartnerRole
   ?$inlinecount=allpages
-  &$filter=BusinessPartnerRole eq '{{$dotenv BusinessPartnerRole}}'
+  &$filter=BusinessPartner eq '{{$dotenv BusinessPartner}}'
+  #&$filter=BusinessPartnerRole eq '{{$dotenv BusinessPartnerRole}}'
   &$top=10
 #  &$format=xlsx
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
@@ -227,123 +247,5 @@ Accept: application/json
 X-CSRF-Token: {{CSRF}}
 Content-Type: application/json
 
-{
-  "BusinessPartnerCategory" : "2",
-  "OrganizationBPName1" : "TEST_ORG1",
-  "OrganizationBPName2" : "name2",
-  "OrganizationBPName3" : "name3",
-  "OrganizationBPName4" : "name4",
-  "SearchTerm1" : "test",
-  "AuthorizationGroup" : "0001",
-  "LegalForm" : "01",
-  "OrganizationFoundationDate" : "\/Date(253402300799000)\/",
-  "OrganizationLiquidationDate" : "\/Date(253402300799000)\/",
-  "BusinessPartnerType" : "0001",
-  "BusinessPartnerIsBlocked" : false,
-  "to_BuPaIndustry" : [
-    {
-      "IndustrySector" : "01",
-      "IndustrySystemType" : "0001",
-      "IsStandardIndustry" : "X"
-
-    }
-  ],
-  "to_BusinessPartnerAddress" : [
-    {
-      "Country" : "IN",
-      "HouseNumber" : "5",
-      "StreetName" : "whitefield",
-      "PostalCode" : "260097",
-      "CityName" : "Bangalore",
-      "Language" : "EN",
-      "to_AddressUsage" : [
-        {
-          "AddressUsage" : "XXDEFAULT",
-          "ValidityEndDate" : "\/Date(253402300799000+0000)\/"
-        }
-      ]
-    }
-  ],
-  "to_BusinessPartnerRole" : [
-    {
-      "BusinessPartnerRole" : "FLCU00",
-      "ValidFrom" : "\/Date(1484092800000+0000)\/",
-      "ValidTo" : "\/Date(253402300799000+0000)\/"
-    },
-    {
-      "BusinessPartnerRole" : "FLCU01",
-      "ValidFrom" : "\/Date(1451606400000+0000)\/",
-      "ValidTo" : "\/Date(253402300799000+0000)\/"
-    }
-  ],
-  "to_Customer" : {
-    "PostingIsBlocked" : false,
-    "to_CustomerSalesArea" : [
-      {
-        "SalesOrganization" : "1010",
-        "DistributionChannel" : "10",
-        "Division" : "00",
-        "SalesDistrict" : "",
-        "Currency" : "EUR",
-        "CustomerABCClassification" : "23",
-        "CustomerAccountAssignmentGroup" : "01",
-        "CustomerGroup" : "01",
-        "CustomerPaymentTerms" : "0001",
-        "CustomerPriceGroup" : "",
-        "CustomerPricingProcedure" : "",
-        "DeliveryPriority" : "01",
-        "ItemOrderProbabilityInPercent" : "50",
-        "ShippingCondition" : "01",
-        "SupplyingPlant" : "1010",
-        "CompleteDeliveryIsDefined" : false,
-        "DeliveryIsBlockedForCustomer" : "",
-        "OrderCombinationIsAllowed" : false,
-        "OrderIsBlockedForCustomer" : "",
-        "PartialDeliveryIsAllowed" : "A",
-        "to_PartnerFunction" : [
-          {
-            "PartnerCounter" : "9",
-            "PartnerFunction" : "SP",
-            "BPCustomerNumber" : "",
-            "CustomerPartnerDescription" : "",
-            "DefaultPartner" : true
-          },
-          {
-            "PartnerCounter" : "",
-            "PartnerFunction" : "BP",
-            "BPCustomerNumber" : "",
-            "CustomerPartnerDescription" : "",
-            "DefaultPartner" : false
-          },
-          {
-            "PartnerCounter" : "",
-            "PartnerFunction" : "PY",
-            "BPCustomerNumber" : "",
-            "CustomerPartnerDescription" : "",
-            "DefaultPartner" : false
-          },
-          {
-            "PartnerCounter" : "",
-            "PartnerFunction" : "SH",
-            "BPCustomerNumber" : "",
-            "CustomerPartnerDescription" : "",
-            "DefaultPartner" : false
-          }
-        ]
-      }
-    ],
-    "to_CustomerCompany" : [
-      {
-        "CompanyCode" : "1010",
-        "CustomerSupplierClearingIsUsed" : false,
-        "IsToBeLocallyProcessed" : false,
-        "ItemIsToBePaidSeparately" : false,
-        "PaymentTerms" : "NT30",
-        "PaytAdviceIsSentbyEDI" : false,
-        "PhysicalInventoryBlockInd" : false,
-        "ReconciliationAccount" : "12100000",
-        "RecordPaymentHistoryIndicator" : false
-      }
-    ]
-  }
-}
+#< ./API_BUSINESS_PARTNER-create.json
+< ./default-env-API_BUSINESS_PARTNER-create.json
