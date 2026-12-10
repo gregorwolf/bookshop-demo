@@ -88,13 +88,29 @@ GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_CustomerSale
   #&$filter=startswith(SupplyingPlant,'P')
   #&$filter=SupplyingPlant eq '2210'
   #&$filter=(SalesOrganization eq '1010' or SalesOrganization eq '3910') and SalesOffice eq ''
-  #&$filter=Customer eq '{{$dotenv BusinessPartner}}' and SalesOrganization eq '2240'
-  &$filter=SalesOffice eq '{{$dotenv SalesOffice}}'
+  &$filter=Customer eq '{{$dotenv BusinessPartner}}' and not startswith(Customer, '5') and not startswith(Customer, '8') and SalesOrganization eq '{{$dotenv SalesOrganization}}'
+  #&$filter=SalesOffice eq '{{$dotenv SalesOffice}}'
   # and DistributionChannel eq '10'
   &$orderby=Customer
-  #&$select=Customer
-  &$expand=to_PartnerFunction,to_SalesAreaTax,to_SalesAreaText,to_SlsAreaAddrDepdntInfo
+  &$select=Customer,SalesOrganization,to_PartnerFunction/Customer,to_PartnerFunction/PartnerFunction,to_PartnerFunction/BPCustomerNumber
+  &$expand=to_PartnerFunction
+  #,to_SalesAreaTax,to_SalesAreaText,to_SlsAreaAddrDepdntInfo
   #&$format=xlsx
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+### A_CustomerSalesArea
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_CustomerSalesArea?%24inlinecount=allpages&%24top=100&%24skip=0&%24filter=SalesOrganization+eq+%273910%27+and+Customer+eq+%271208415%27&%24orderby=Customer&%24select=Customer%2Cto_PartnerFunction%2FCustomer%2Cto_PartnerFunction%2FPartnerFunction%2Cto_PartnerFunction%2FBPCustomerNumber&%24expand=to_PartnerFunction
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+
+### A_CustSalesPartnerFunc
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_CustSalesPartnerFunc
+  ?$inlinecount=allpages
+  &$top=10
+  &$skip=0
+  &$filter=Customer eq '{{$dotenv BusinessPartner}}' and SalesOrganization eq '{{$dotenv SalesOrganization}}' and (PartnerFunction eq 'BP' or PartnerFunction eq 'PY' or PartnerFunction eq 'SH')
+  &$select=Customer,SalesOrganization,PartnerFunction,BPCustomerNumber
+  &$orderby=PartnerFunction
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
 ### A_CustomerCompany
