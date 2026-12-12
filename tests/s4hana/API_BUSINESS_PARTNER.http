@@ -48,6 +48,7 @@ Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
 ###
 @expandForBP=to_BusinessPartnerAddress,to_BusinessPartnerAddress/to_AddressUsage,to_BusinessPartnerAddress/to_EmailAddress,to_BusinessPartnerAddress/to_PhoneNumber,to_BusinessPartnerAddress/to_URLAddress,to_BusinessPartnerAddress/to_FaxNumber,to_BusinessPartnerAddress/to_MobilePhoneNumber,to_Customer,to_Customer/to_CustomerSalesArea,to_AddressIndependentEmail,to_AddressIndependentFax,to_AddressIndependentMobile,to_AddressIndependentPhone,to_AddressIndependentWebsite,to_BPRelationship,to_BuPaIdentification,to_BuPaIndustry,to_BPCreditWorthiness,to_BPDataController,to_BPEmployment,to_BPFinServicesReporting,to_BPFiscalYearInformation,to_BusinessPartnerBank,to_BusinessPartnerContact,to_BusinessPartnerContact/to_ContactAddress,to_BusinessPartnerContact/to_ContactRelationship,to_BusinessPartnerRole,to_BusinessPartnerTax,to_BusPartAddrDepdntTaxNmbr,to_Customer/to_CustAddrDepdntExtIdentifier,to_Customer/to_CustomerCompany,to_Customer/to_CustomerSalesArea/to_PartnerFunction,to_Customer/to_CustomerSalesArea/to_SalesAreaTax,to_Customer/to_CustomerSalesArea/to_SalesAreaText,to_Customer/to_CustomerSalesArea/to_SlsAreaAddrDepdntInfo,to_Customer/to_CustomerTaxGrouping,to_Customer/to_CustomerText,to_Customer/to_CustomerUnloadingPoint,to_Customer/to_CustUnldgPtAddrDepdntInfo,to_PaymentCard
+#@expandForBP=to_BusinessPartnerAddress/to_EmailAddress,to_AddressIndependentEmail
 ###
 GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner
   ?$top=10
@@ -68,8 +69,10 @@ Accept: application/json
 ###
 GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner('{{$dotenv BusinessPartner}}')
   ?$expand={{expandForBP}}
+  &$select=BusinessPartner,to_BusinessPartnerAddress/to_EmailAddress/*,to_AddressIndependentEmail/*
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
+Accept-Language: de
 ###
 # @name readBusinessPartnerViaAPIManagement
 GET {{$dotenv s4hana_apimgmt_host}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner
@@ -102,7 +105,21 @@ Accept: application/json
 GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_CustomerSalesArea?%24inlinecount=allpages&%24top=100&%24skip=0&%24filter=SalesOrganization+eq+%273910%27+and+Customer+eq+%271208415%27&%24orderby=Customer&%24select=Customer%2Cto_PartnerFunction%2FCustomer%2Cto_PartnerFunction%2FPartnerFunction%2Cto_PartnerFunction%2FBPCustomerNumber&%24expand=to_PartnerFunction
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
 Accept: application/json
-
+### A_BPAddressIndependentEmail
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BPAddressIndependentEmail
+  ?$inlinecount=allpages
+  &$top=10
+  &$skip=0
+  &$filter=BusinessPartner eq '{{$dotenv BusinessPartner}}'
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+### A_AddressEmailAddress
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_AddressEmailAddress
+  ?$inlinecount=allpages
+  &$top=10
+  &$skip=0
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
 ### A_CustSalesPartnerFunc
 GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_CustSalesPartnerFunc
   ?$inlinecount=allpages
@@ -265,3 +282,12 @@ Content-Type: application/json
 
 #< ./API_BUSINESS_PARTNER-create.json
 < ./default-env-API_BUSINESS_PARTNER-create.json
+###
+# @name createBusinessPartner
+POST {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BPAddressIndependentEmail
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+X-CSRF-Token: {{CSRF}}
+Content-Type: application/json
+
+< ./default-env-API_BUSINESS_PARTNER-A_BPAddressIndependentEmail-create.json
