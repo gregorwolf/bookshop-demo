@@ -1,4 +1,4 @@
-### Cloud: https://api.sap.com/api/SALESPRICE_0001/overview
+### Cloud: https://api.sap.com/api/sap-s4-CE_SALESPRICE_0002-v2/overview
 ### SAP_COM_0702
 ### OnPrem: 
 ### S/4HANA Cloud
@@ -22,5 +22,8 @@ X-CSRF-Token: {{CSRF}}
 Content-Type: application/json
 Accept: application/json
 
-< ./default-env-SalesPrice-AU.json
+#< ./default-env-SalesPrice-AU.json
+#< ./default-env-SalesPrice-AU-new.json
 #< ./default-env-SalesPrice-AU-min.json
+< ./default-env-SalesPrice-DE.json
+#< ./SalesPrice-DE.json

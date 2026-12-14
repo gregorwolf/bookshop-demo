@@ -40,13 +40,15 @@ Content-Type: application/json
     {
       "SalesOrder": "10",
       "SalesOrderItem": "10",
-      "Material": "TG11",
-      "RequestedQuantity": "100",
+      "Material": "TG12",
+      "RequestedQuantity": "10",
       "RequestedQuantityUnit": "PC",
       "to_PricingElement": [],
       "to_ScheduleLine": []
     }
-  ]
+  ],
+  "to_Pricing": {},
+  "to_PricingElement": []
 }
 
 ### With .env parameters
@@ -89,4 +91,5 @@ Content-Type: application/json
 #< ./default-env-API_SALES_ORDER_SIMULATION_SRV-70642138.json
 #< ./default-env-API_SALES_ORDER_SIMULATION_SRV-76458770.json
 #< ./default-env-API_SALES_ORDER_SIMULATION_SRV-76458770-1010.json
-< ./default-env-API_SALES_ORDER_SIMULATION_SRV-AU.json
+#< ./default-env-API_SALES_ORDER_SIMULATION_SRV-AU.json
+< ./default-env-API_SALES_ORDER_SIMULATION_SRV-DE.json

@@ -1,0 +1,24 @@
+{
+  "SalesDocumentType": "OR",
+  "SalesOrganization": "1010",
+  "DistributionChannel": "10",
+  "Division": "00",
+  "TransactionCurrency": "EUR",
+  "SalesDocumentItemCategory": "TAN",
+  "BillingDocumentType": "F2",
+  "LanguageISOCode": "EN",
+  "PriceElementsAreRequested": true,
+  "PricingDate": "2026-12-14",
+  "_SoldToParty": [
+    {
+      "SoldToParty": "10100003"
+    }
+  ],
+  "_Product": [
+    {
+      "Product": "TG12",
+      "RequestedQuantity": 10,
+      "RequestedQuantityISOUnit": "PCE"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+### Cloud: https://api.sap.com/api/sap-s4-CE_SALESORDERSIMULATION_0001-v1/overview
+### SAP_COM_0109
+### S/4HANA Cloud
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesordersimulation/srvd_a2x/sap/salesordersimulation/0001/
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesordersimulation/srvd_a2x/sap/salesordersimulation/0001/$metadata
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### Get CSRF Token
+# @name getCSRF
+HEAD {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesordersimulation/srvd_a2x/sap/salesordersimulation/0001/SalesOrder
+X-CSRF-Token: Fetch
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### Read Token to Variable
+@CSRF={{getCSRF.response.headers.x-csrf-token}}
+###
+POST {{$dotenv s4hanahost}}/sap/opu/odata4/sap/api_salesordersimulation/srvd_a2x/sap/salesordersimulation/0001/SalesOrder
+X-CSRF-Token: {{CSRF}}
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+Content-Type: application/json
+
+< ./default-env-salesorder-DE.json
