@@ -1,0 +1,18 @@
+### Cloud: https://api.sap.com/api/API_CHANGEMASTER_0002/overview
+### Communication Scenario: Product Lifecycle Management - Master Data Integration (SAP_COM_0105)
+
+
+
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_CHANGEMASTER;v=0002/$metadata
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_CHANGEMASTER;v=0002/
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/API_CHANGEMASTER;v=0002/A_ChangeMaster
+  ?$inlinecount=allpages
+  &$top=10
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
