@@ -1,0 +1,17 @@
+### Cloud: https://api.sap.com/api/CE_APS_IAM_API_BROLE_CDOC_0001/overview
+### Business Role Change Document Integration (SAP_COM_0366)
+
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/APS_IAM_API_BROLE_CDOC/$metadata
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/APS_IAM_API_BROLE_CDOC/
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata/sap/APS_IAM_API_BROLE_CDOC/BusinessRoleChanges
+  ?$inlinecount=allpages
+  &$filter=BusinessRoleID eq '{{$dotenv BusinessRoleID}}' and ChangedOn ge datetimeoffset'2026-01-01T00:00:00Z' 
+  &$orderby=ChangedOn desc
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+Accept: application/json

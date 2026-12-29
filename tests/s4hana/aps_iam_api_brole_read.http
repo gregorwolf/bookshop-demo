@@ -37,3 +37,10 @@ GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_brole_read/srvd_a2x/sa
   ?$count=true
   &$top=10
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+###
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_brole_read/srvd_a2x/sap/businessrole/0001/BusinessRoles
+  ?$count=true
+  &$top=100
+  &$skip=0
+  &$select=BusinessRoleID
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
