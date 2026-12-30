@@ -1,0 +1,19 @@
+{
+  "SalesOrderType": "TA",
+  "SoldToParty": "10100003",
+  "SalesOrganization": "1010",
+  "DistributionChannel": "10",
+  "PurchaseOrderByCustomer": "Created via ODV4 API",
+  "_PricingElement": [],
+  "_Partner": [],
+  "_Item": [
+    {
+      "Product": "TG12",
+      "RequestedQuantity": 10,
+      "RequestedQuantityISOUnit": "PCE",
+      "_ItemPricingElement": [],
+      "_ItemPartner": [],
+      "_ScheduleLine": []
+    }
+  ]
+}

@@ -22,8 +22,10 @@ X-CSRF-Token: {{CSRF}}
 Content-Type: application/json
 Accept: application/json
 
-< ./default-env-SalesPrice-AU.json
+#< ./default-env-SalesPrice-AU.json
+#< ./default-env-SalesPrice-AU-working.json
 #< ./default-env-SalesPrice-AU-new.json
 #< ./default-env-SalesPrice-AU-min.json
 #< ./default-env-SalesPrice-DE.json
-#< ./SalesPrice-DE.json
+#< ./default-env-SalesPrice-DE-working.json
+< ./SalesPrice-DE.json
