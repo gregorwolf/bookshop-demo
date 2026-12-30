@@ -3,13 +3,37 @@
 ### S/4HANA Cloud
 GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001/
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
-Accept: application/json
 ###
 GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001/$metadata
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
-###
+### BusinessUsers
 GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001/BusinessUsers
   ?$count=true
   &$top=10
   &$filter=LockStatus eq false
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### BusinessUserApplicationJobs
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001/BusinessUserApplicationJobs
+  ?$count=true
+  &$top=10
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### BusinessUserAutoLockStatus
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001/BusinessUserAutoLockStatus
+  ?$count=true
+  &$top=10
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### BusinessUserBusinessCatalogs
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001/BusinessUserBusinessCatalogs
+  ?$count=true
+  &$top=10
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### BusinessUserBusinessRoles
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001/BusinessUserBusinessRoles
+  ?$count=true
+  &$top=10
+Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
+### BusinessUserIAMApps
+GET {{$dotenv s4hanahost}}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001/BusinessUserIAMApps
+  ?$count=true
+  &$top=10
 Authorization: Basic {{$dotenv s4hana_username}}:{{$dotenv s4hana_password}}
